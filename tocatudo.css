@@ -1,0 +1,616 @@
+/* tocatudo by tocatu.com: cifras, repertórios, metrônomo e afinador. Usa as cores e os botões do app.css. */
+.tt{display:flex;flex-direction:column;gap:16px;min-width:0;--ac:var(--link);--raiz:#FF5A5F}
+.tt [hidden]{display:none!important}
+.tt-topo{display:flex;flex-direction:column;gap:4px}
+.tt-marca{margin:0;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tt-logo{font:700 clamp(2.1rem,8vw,3rem)/1 "Fredoka",system-ui,sans-serif;letter-spacing:-.02em;color:var(--texto);padding-left:.62em;
+  background:linear-gradient(#FF5A5F,#FF5A5F) 0 62%/.11em .5em no-repeat,linear-gradient(#4DA3FF,#4DA3FF) .17em 50%/.11em .8em no-repeat,linear-gradient(#FF9F1C,#FF9F1C) .34em 58%/.11em .6em no-repeat}
+.tt-by{font:700 .95rem "Space Grotesk",sans-serif;color:var(--suave)}
+.tt-frase{margin:0;color:var(--suave);max-width:46ch}
+.tt h2{font-size:1.5rem}
+
+/* abas */
+.tt-abas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--neutro-bg);border-radius:18px;padding:5px}
+.tt-abas a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:14px;text-decoration:none;color:var(--texto);font:700 1rem "Space Grotesk",sans-serif;transition:background-color .12s,transform .08s;min-width:0}
+.tt-abas a span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-abas a:active{transform:scale(.97)}
+.tt-abas a[aria-current]{background:var(--card);box-shadow:0 2px 0 var(--linha);color:var(--link)}
+.tt-painel{display:flex;flex-direction:column;gap:14px;min-width:0}
+
+/* barra de busca, filtros, lista */
+.tt-barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tt .tt-busca{flex:1 1 220px;display:flex;flex-direction:row;align-items:center;gap:8px;background:var(--campo);border:2px solid var(--linha);border-radius:14px;padding:0 12px;min-height:48px;color:var(--suave)}
+.tt-busca:focus-within{border-color:var(--link)}
+.tt-busca input{flex:1;min-width:0;border:0;background:none;color:var(--texto);font:500 1rem "Space Grotesk",sans-serif;outline:0;padding:10px 0}
+.tt-filtros{display:flex;gap:8px;flex-wrap:wrap}
+.tt-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--linha);background:var(--card);color:var(--texto);font:700 .92rem "Space Grotesk",sans-serif;cursor:pointer;text-decoration:none}
+.tt-chip b{color:var(--suave);font-weight:700}
+.tt-chip[aria-pressed="true"]{background:var(--grafite);border-color:var(--grafite);color:#fff}
+.tt-chip[aria-pressed="true"] b{color:#C9C9D6}
+.tt-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tt-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px 16px;background:var(--card);border:2px solid var(--linha);border-radius:16px;text-decoration:none;color:var(--texto);transition:transform .08s,border-color .12s}
+.tt-item:hover{border-color:var(--link)}.tt-item:active{transform:scale(.99)}
+.tt-item-t{font:700 1.05rem "Space Grotesk",sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-item-a{grid-column:1;color:var(--suave);font-size:.92rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-item-a:empty{display:none}
+.tt-item-m{grid-column:2;grid-row:1/span 2;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tt-item-m .pill{align-self:center}
+.tt-vazio{padding:22px 16px;border:2px dashed var(--linha);border-radius:16px;color:var(--suave);text-align:center}
+.tt-pe{display:flex;flex-direction:column;gap:6px;color:var(--suave);font-size:.9rem}
+.tt-pe p{margin:0}
+.tt-sync{display:flex;gap:8px;align-items:flex-start}
+.tt-copia{display:flex;gap:6px 18px;flex-wrap:wrap}
+.tt-link{background:none;border:0;padding:0;color:var(--link);font:700 .9rem "Space Grotesk",sans-serif;text-decoration:underline;cursor:pointer;min-height:32px;display:inline-flex;align-items:center}
+.tt-volta{margin:0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.tt-volta a{display:inline-flex;align-items:center;gap:6px;min-height:40px;font-weight:700;text-decoration:none;color:var(--link)}
+.tt-aviso{position:fixed;left:50%;bottom:max(84px,calc(env(safe-area-inset-bottom) + 84px));transform:translateX(-50%);z-index:9;background:var(--grafite);color:#fff;font-weight:700;padding:12px 18px;border-radius:14px;max-width:min(92vw,520px);box-shadow:0 8px 30px rgba(0,0,0,.3);text-align:center}
+
+/* formulários */
+.tt label{display:flex;flex-direction:column;gap:6px;font-weight:700;min-width:0}
+.tt .tt-editor input,.tt .tt-editor select,.tt .tt-editor textarea,.tt-met select,.tt-af select{font:500 1rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;box-sizing:border-box}
+.tt .tt-editor textarea::placeholder{white-space:pre-wrap}
+.tt .tt-editor textarea{font:500 .95rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical;min-height:260px;white-space:pre;overflow:auto;tab-size:4}
+.tt-linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.tt-erro{margin:0;background:var(--erro-bg);color:var(--erro-txt);border-radius:12px;padding:10px 14px;font-weight:700}
+.tt-dica{border:2px solid var(--linha);border-radius:14px;padding:4px 14px;background:var(--card)}
+.tt-dica summary,.tt-ajuda summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tt-dica ul{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tt-ajuda ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.tt-acoes{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tt-grande{min-height:56px;padding:12px 28px;font-size:1.1rem}
+.tt-check{flex-direction:row!important;align-items:center;gap:10px!important;font-weight:500!important}
+.tt-check input{width:22px;height:22px;accent-color:var(--btn)}
+
+/* leitor */
+.tt-leitor{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tt-cab{display:flex;flex-direction:column;gap:2px}
+.tt-titulo{font-size:clamp(1.5rem,5vw,2rem)!important;overflow-wrap:anywhere}
+.tt-artista{margin:0;color:var(--suave);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tt-ferr{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;position:sticky;top:64px;z-index:3;background:var(--fundo);padding:8px 0;border-bottom:2px solid var(--linha)}
+.tt-g,.tt-b{display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--linha);border-radius:12px;background:var(--card);color:var(--texto);font:700 .9rem "Space Grotesk",sans-serif;overflow:hidden}
+.tt-b{gap:6px;padding:0 12px;cursor:pointer;text-decoration:none;position:relative}
+.tt-b[aria-pressed="true"],.tt-g button[aria-pressed="true"]{background:var(--grafite);color:#fff;border-color:var(--grafite)}
+.tt-g button{min-width:44px;min-height:40px;border:0;background:none;color:inherit;font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.tt-g button:active,.tt-b:active{background:var(--btn-ghost-hover)}
+.tt-g output{padding:0 6px;min-width:3.2em;text-align:center;white-space:nowrap}
+.tt-sel{padding-left:10px;gap:4px;flex-direction:row!important}
+.tt-sel select{border:0;background:none;color:inherit;font:700 .9rem "Space Grotesk",sans-serif;min-height:40px;padding:0 6px;max-width:190px;cursor:pointer}
+.tt-sel select option{color:#14142B;background:#fff}
+.tt-pulso{width:10px;height:10px;border-radius:50%;background:var(--linha);flex:none}
+.tt-pulso.on{animation:tt-bate .22s ease-out}
+@keyframes tt-bate{0%{background:var(--raiz);transform:scale(1.9)}100%{background:var(--linha);transform:scale(1)}}
+
+.tt-folha{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:500;line-height:1.3;overflow-wrap:anywhere;-webkit-user-select:none;user-select:none}
+.tt-folha p{margin:0}
+.tt-v{height:.9em}
+.tt-sec{display:inline-block;margin:.5em 0 .35em!important;padding:.12em .7em;border-radius:999px;background:var(--aviso-bg);color:var(--aviso-txt);font-weight:700;font-size:.82em}
+.tt-l{padding:.15em 0}
+.tt-la{padding:.2em 0;display:flex;flex-wrap:wrap;gap:.2em .9em;align-items:baseline}
+.tt-en{color:var(--suave)}
+.tt-par{padding:.1em 0;line-height:1.15}
+.tt-gp{display:inline-block;white-space:nowrap;vertical-align:bottom}
+.tt-sg{display:inline-flex;flex-direction:column;vertical-align:bottom}
+.tt-lt{white-space:pre}
+.tt-ac,.tt-ac0{font-weight:700;min-height:1.25em;line-height:1.25}
+.tt-ac{color:var(--ac);cursor:pointer;padding-right:.5em;border-radius:6px;align-self:flex-start;-webkit-tap-highlight-color:transparent}
+.tt-ac:hover,.tt-ac:focus-visible{background:var(--info-bg);outline:0}
+.tt-la .tt-ac{padding-right:0}
+.tt-tab{margin:0;font:500 .8em/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre;color:var(--texto);padding:0 0 2px}
+.tt-corpo{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+.tt-cx{position:sticky;top:var(--ferrh,140px);order:2;background:var(--card);border:2px solid var(--linha);border-radius:16px;padding:10px 12px;max-height:calc(100vh - var(--ferrh,140px) - 16px);overflow:auto}
+.tt-cx[hidden]{display:none}
+.tt-cx-t{display:block;font-size:.8rem;color:var(--suave);margin-bottom:8px;text-transform:uppercase;letter-spacing:.06em}
+.tt-cx-l{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.tt-cx-n{font-size:1.05rem}
+.tt-cx-d{display:block;width:100%;line-height:0}
+.tt-cx-d svg{width:100%;height:auto;max-height:110px;pointer-events:none}
+.tt-cx-d .tt-d-nome{font-size:11px}
+.tt-cx-a{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:44px;border:2px solid var(--linha);border-radius:10px;background:var(--fundo);color:var(--ac);font:700 1.05rem "Space Grotesk",sans-serif;cursor:pointer;padding:0 6px}
+.tt-cx-a:active,.tt-cx-a:hover{background:var(--info-bg)}
+@media (max-width:1000px){
+  .tt-corpo{grid-template-columns:minmax(0,1fr);gap:0}
+  .tt-cx{order:-1;top:var(--ferrh,64px);z-index:2;max-height:none;overflow:visible;border-radius:0 0 14px 14px;padding:6px 10px;display:flex;align-items:center;gap:10px;margin:0 0 10px;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+  .tt-cx-t{display:none}
+  .tt-cx-l{display:flex;overflow-x:auto;gap:6px;flex:1;scrollbar-width:thin}
+  .tt-cx-a{flex:none;min-width:84px;padding:4px 6px}
+  .tt-cx-d svg{width:72px;max-height:84px}
+}
+html.tt-palco .tt-cx{background:#14142B;border-color:#2B2B44}
+html.tt-palco .tt-cx{top:max(8px,env(safe-area-inset-top));max-height:calc(100vh - 110px)}
+@media (max-width:1000px){html.tt-palco .tt-cx{border-radius:14px;margin-bottom:8px}}
+@media (max-height:520px) and (max-width:1000px){html.tt-palco .tt-cx-d svg{width:56px;max-height:64px}html.tt-palco .tt-cx-a{min-width:66px}}
+.tt-pbarra .tt-tomp{align-self:center;min-width:2.6em;text-align:center;color:#FFD23F;font:700 1rem "Space Grotesk",sans-serif}
+.tt-seq{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px}
+.tt-seq .btn{max-width:100%}.tt-seq .btn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36vw}
+.tt-pbarra{display:none}
+
+/* modo palco: só a música, letra clara em fundo escuro */
+html.tt-palco,html.tt-palco body{background:#0B0B14!important;color:#fff}
+html.tt-palco .top,html.tt-palco .foot,html.tt-palco .pico,html.tt-palco .consent,html.tt-palco .tt-topo,html.tt-palco .tt-abas,html.tt-palco .tt-ferr,html.tt-palco .tt-volta,html.tt-palco .tt-seq,html.tt-palco .tt-ajuda,html.tt-palco .flash{display:none!important}
+html.tt-palco .wrap{max-width:none;padding:max(14px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 120px max(18px,env(safe-area-inset-left))}
+html.tt-palco .tt{--ac:#FFD23F;--suave:#B9B9C8;--texto:#fff;--aviso-bg:#3A2A00;--aviso-txt:#FFD98A;--info-bg:#22223A}
+html.tt-palco .tt-titulo{color:#fff;font-size:1.3rem!important}
+html.tt-palco .tt-folha{font-size:calc(var(--f,1em) * 1)}
+html.tt-palco .tt-pbarra{display:flex;position:fixed;left:50%;transform:translateX(-50%);bottom:max(12px,env(safe-area-inset-bottom));z-index:8;gap:4px;padding:6px;border-radius:18px;background:rgba(43,43,51,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:calc(100vw - 16px);overflow-x:auto}
+.tt-pbarra button,.tt-pbarra a{flex:none;min-width:46px;height:46px;border:0;border-radius:12px;background:none;color:#fff;font:700 1rem "Space Grotesk",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:4px;cursor:pointer;text-decoration:none}
+.tt-pbarra button:active,.tt-pbarra a:active{background:rgba(255,255,255,.18)}
+.tt-pbarra .tt-rolar{background:#2BC48A;color:#06301F;min-width:58px}
+.tt-pbarra .tt-rolar[aria-pressed="true"]{background:#FF5A5F;color:#fff}
+.tt-pbarra [aria-pressed="true"].tt-metb{background:rgba(255,255,255,.2)}
+
+/* janela do acorde */
+.tt-sheet{position:fixed;inset:0;z-index:20;background:rgba(10,10,20,.55);display:flex;align-items:flex-end;justify-content:center}
+.tt-sheet.nova{animation:tt-some .15s ease-out}
+@keyframes tt-some{from{opacity:0}to{opacity:1}}
+.tt-sheet-cx{background:var(--card);color:var(--texto);width:min(100%,460px);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px 18px max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.tt-sheet.nova .tt-sheet-cx{animation:tt-sobe .22s cubic-bezier(.2,.9,.3,1)}
+@keyframes tt-sobe{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (min-width:700px){.tt-sheet{align-items:center}.tt-sheet-cx{border-radius:24px}}
+.tt-sheet header{display:flex;justify-content:space-between;align-items:center}
+.tt-sheet h3{font:700 2rem "Fredoka",sans-serif;margin:0}
+.tt-x{width:44px;height:44px;border-radius:50%;border:0;background:var(--neutro-bg);color:var(--texto);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tt-notas{margin:0;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tt-notas span{padding:3px 10px;border-radius:999px;background:var(--info-bg);color:var(--info-txt);font-weight:700}
+.tt-notas .raiz{background:#FF5A5F;color:#fff}.tt-notas .baixo{background:var(--neutro-bg);color:var(--neutro-txt)}
+.tt-diag{display:flex;justify-content:center;overflow-x:auto;padding:4px 0}
+.tt-svg{max-width:100%;height:auto;flex:none}
+.tt-obs{margin:0;text-align:center}
+.tt-sheet-i{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.tt-sheet-i .tt-chip{min-height:36px;padding:4px 12px;font-size:.84rem}
+.tt-d-casa,.tt-d-corda{stroke:var(--suave);stroke-width:1.6}
+.tt-d-casa.pestana{stroke:var(--texto);stroke-width:5}
+.tt-d-dedo{fill:var(--btn)}.tt-d-raiz{fill:#FF5A5F}
+.tt-d-solta{fill:none;stroke:var(--texto);stroke-width:2}
+.tt-d-x,.tt-d-nome,.tt-d-pos,.tt-d-grau,.tt-k-t{font:700 13px "Space Grotesk",sans-serif;text-anchor:middle;fill:var(--suave)}
+.tt-d-x{font-size:18px;fill:var(--texto)}.tt-d-pos{fill:var(--texto);font-size:14px}
+.tt-d-grau{fill:#fff;font-size:10.5px}
+.tt-k{fill:#fff;stroke:#2B2B33;stroke-width:1.2}.tt-kp{fill:#2B2B33;stroke:#2B2B33}
+.tt-k.nota,.tt-kp.nota{fill:#4DA3FF}.tt-k.raiz,.tt-kp.raiz{fill:#FF5A5F}
+.tt-k-t{fill:#14142B;font-size:11px}
+
+/* repertórios */
+.tt-rep{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tt-rep li:not(.tt-vazio){display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid var(--linha);border-radius:16px;padding:6px 8px 6px 12px}
+.tt-rep-n{font:700 1.1rem "Fredoka",sans-serif;color:var(--suave);min-width:1.6em}
+.tt-rep a{flex:1;min-width:0;display:flex;flex-direction:column;text-decoration:none;color:var(--texto);padding:6px 0}
+.tt-rep a b,.tt-rep a small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tt-rep a small{color:var(--suave)}
+.tt-rep button{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:var(--neutro-bg);color:var(--texto);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.tt-rep button:disabled{opacity:.3;cursor:default}
+.tt-por{list-style:none!important;padding:0!important}
+.tt-por button{width:100%;display:flex;gap:10px;align-items:center;min-height:44px;border:0;background:none;color:var(--texto);font:500 1rem "Space Grotesk",sans-serif;text-align:left;cursor:pointer;border-radius:10px;padding:4px 6px}
+.tt-por button:hover{background:var(--btn-ghost-hover)}.tt-por button .ic{color:var(--link)}
+
+/* metrônomo */
+.tt-met,.tt-af{align-items:stretch;gap:16px;max-width:560px;width:100%;margin:0 auto;box-sizing:border-box}
+.tt-met-luz{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:26px}
+.tt-met-luz i{width:22px;height:22px;border-radius:50%;background:var(--neutro-bg);border:2px solid var(--linha);transition:transform .08s}
+.tt-met-luz i:first-child{border-color:#FF5A5F}
+.tt-met-luz i.on{background:#4DA3FF;border-color:#4DA3FF;transform:scale(1.25)}
+.tt-met-luz i:first-child.on{background:#FF5A5F}
+.tt-met-bpm{display:flex;align-items:center;justify-content:center;gap:18px}
+.tt-met-bpm p{margin:0;display:flex;flex-direction:column;align-items:center;min-width:3.4em}
+.tt-met-bpm output{font:700 clamp(3.6rem,18vw,5.4rem)/1 "Fredoka",sans-serif;font-variant-numeric:tabular-nums}
+.tt-met-bpm span{font-weight:700;color:var(--suave);letter-spacing:.08em}
+.tt-met-bpm button{width:56px;height:56px;border-radius:50%;border:2px solid var(--linha);background:var(--card);color:var(--texto);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem}
+.tt-met-bpm button:active{transform:scale(.94)}
+.tt-met-nome{margin:-8px 0 0;text-align:center;color:var(--suave);font-weight:700}
+.tt-met input[type=range]{width:100%;accent-color:var(--btn);min-height:36px}
+.tt-met .tt-acoes,.tt-af .tt-acoes{justify-content:center}
+
+/* afinador */
+.tt-af-nota{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:118px;justify-content:center}
+.tt-af-nota span{font:700 clamp(4rem,22vw,6rem)/1 "Fredoka",sans-serif}
+.tt-af-nota span.vazio{color:var(--linha)}
+.tt-af-nota small{color:var(--suave);font-weight:700;min-height:1.3em}
+.tt-af-med{position:relative;height:38px;border-radius:999px;background:linear-gradient(90deg,var(--neutro-bg) 0 44%,var(--ok-bg) 44% 56%,var(--neutro-bg) 56%);border:2px solid var(--linha);overflow:hidden}
+.tt-af-med::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--suave);opacity:.5}
+.tt-af-ag{position:absolute;top:3px;bottom:3px;left:50%;width:10px;margin-left:-5px;border-radius:6px;background:var(--suave);opacity:.35;transition:left .09s linear,background-color .1s}
+.tt-af-med.on .tt-af-ag{background:#FF5A5F;opacity:1}
+.tt-af-med.certo .tt-af-ag{background:var(--verde,#2BC48A)}
+.tt-af-dica{margin:0;text-align:center;font-weight:700;min-height:1.5em}
+.tt-af-cordas{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.tt-af-c{min-width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--linha);background:var(--card);font:700 1rem "Fredoka",sans-serif}
+.tt-af-c.on{border-color:#FF5A5F;box-shadow:0 0 0 3px rgba(255,90,95,.25)}
+.tt-af-c.ok{background:var(--verde,#2BC48A);border-color:var(--verde,#2BC48A);color:#06301F}
+
+@media (max-width:640px){
+  .tt-ferr{top:0;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;margin:0 -16px;padding:8px 16px}
+  .tt-ferr::-webkit-scrollbar{display:none}
+  .tt-ferr>*{flex:none}
+  .tt-g output{min-width:2.6em;padding:0 2px}
+  .tt-sel select{max-width:150px}
+  .tt-abas a{font-size:.92rem;gap:6px}
+}
+/* abas com ícone colorido (cada ferramenta com uma cor da marca); no celular o ícone fica em cima do nome, como num app */
+.tt-abas a[data-aba=cifras]{--tab:#FF9F1C}.tt-abas a[data-aba=metronomo]{--tab:#FF5A5F}.tt-abas a[data-aba=afinador]{--tab:#00C2A8}.tt-abas a[data-aba=estudio]{--tab:#4DA3FF}
+.tt-abas a .ic{color:var(--suave);transition:color .12s}
+.tt-abas a[aria-current]{box-shadow:inset 0 -3px 0 var(--tab),0 2px 0 var(--linha)}
+.tt-abas a[aria-current] .ic,.tt-abas a:hover .ic{color:var(--tab)}
+@media (max-width:560px){.tt-abas a{flex-direction:column;gap:3px;min-height:60px;font-size:.78rem;letter-spacing:-.01em;padding:6px 2px}.tt-abas a .ic{width:24px;height:24px}}
+.tt.tt-no-estudio>.tt-topo{display:none}
+/* no celular o nome da música aparece inteiro e as etiquetas descem para a linha de baixo */
+@media (max-width:520px){.tt-item{grid-template-columns:minmax(0,1fr)}.tt-item-t{white-space:normal;overflow-wrap:anywhere}.tt-item-m{grid-column:1;grid-row:auto;justify-content:flex-start;margin-top:4px}}
+@media (prefers-reduced-motion:reduce){.tt-sheet.nova,.tt-sheet.nova .tt-sheet-cx,.tt-pulso.on{animation:none}}
+@media print{.tt-topo,.tt-abas,.tt-ferr,.tt-volta,.tt-pe,.tt-seq,.tt-ajuda{display:none!important}.tt-ac{color:#000}}
+
+/* dentro de uma música ou de um repertório: a marca encolhe para sobrar tela */
+.tt.tt-dentro .tt-frase{display:none}
+.tt.tt-dentro .tt-logo{font-size:1.5rem}.tt.tt-dentro .tt-by{font-size:.8rem}
+.tt-ajuda{padding:6px 20px}
+
+/* rolagem em pausa e janela do pedal */
+.tt-pausa{position:fixed;left:50%;transform:translateX(-50%);top:max(186px,calc(env(safe-area-inset-top) + 186px));z-index:7;margin:0;display:flex;align-items:center;gap:8px;max-width:min(92vw,460px);padding:10px 16px;border-radius:999px;background:rgba(43,43,51,.94);color:#fff;font:700 .9rem "Space Grotesk",sans-serif;box-shadow:0 8px 26px rgba(0,0,0,.35);pointer-events:none}
+.tt-pausa .ic{color:#FFD23F;flex:none}
+html.tt-palco .tt-pausa{top:max(12px,env(safe-area-inset-top))}
+@media (max-width:640px){.tt-pausa{top:max(76px,calc(env(safe-area-inset-top) + 76px));font-size:.84rem;width:max-content}}
+.tt-pedal h3{font-size:1.5rem!important}
+.tt-pedal label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.tt-pedal .tt-check{flex-direction:row;align-items:center;gap:10px;font-weight:500}
+.tt-pedal .tt-check input{width:22px;height:22px;accent-color:var(--btn);flex:none}
+.tt-pedal select{font:500 1rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo);border-radius:12px;padding:10px 12px;min-height:46px;width:100%;box-sizing:border-box}
+.tt-plista{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;color:var(--suave)}
+.tt-pteste{margin:0;padding:10px 14px;border-radius:12px;background:var(--info-bg);color:var(--info-txt);font-weight:700;text-align:center}
+.tt-ptec{margin:0;color:var(--suave);font-size:.92rem}.tt-ptec b{color:var(--texto)}
+.tt-pedal .tt-dica{border:2px solid var(--linha);border-radius:14px;padding:4px 14px}
+.tt-pedal .tt-dica summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.tt-pedal .tt-dica ul{margin:0 0 10px;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.tt-pedal .tt-acoes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tt-pedal .tt-link{background:none;border:0;padding:0;color:var(--link);font:700 .9rem "Space Grotesk",sans-serif;text-decoration:underline;cursor:pointer;min-height:32px}
+
+/* botão flutuante de rolar, com a velocidade embaixo (fora do palco, onde a barra já tem o botão) */
+.tt-fab{position:fixed;right:max(8px,env(safe-area-inset-right));top:52%;z-index:5;width:50px;min-height:58px;opacity:.94;padding:8px 0 5px;border:2px solid var(--linha);border-radius:18px;background:var(--card);color:var(--btn);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;box-shadow:0 6px 20px rgba(20,20,43,.18);-webkit-tap-highlight-color:transparent}
+.tt-fab .ic{width:26px;height:26px}
+.tt-fab small{font:700 .72rem "Space Grotesk",sans-serif;color:var(--suave)}
+.tt-fab[aria-pressed="true"]{background:#FF5A5F;border-color:#FF5A5F;color:#fff}.tt-fab[aria-pressed="true"] small{color:#fff}
+.tt-fab:active{transform:scale(.94)}
+html.tt-palco .tt-fab{display:none}
+@media print{.tt-fab,.tt-pausa{display:none!important}}
+
+/* destaques por estilo (v23): cartões coloridos que rolam para o lado no celular; cada estilo abre a sua tela */
+.tt-sub{font:700 1.15rem "Fredoka",system-ui,sans-serif;margin:0}
+.tt-estilos{display:flex;flex-direction:column;gap:10px;min-width:0}
+.tt-estilos-rola{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(148px,1fr);grid-template-rows:repeat(2,auto);gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px;margin:0 -2px;scrollbar-width:thin}
+.tt-estilo{position:relative;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;gap:2px;min-height:86px;padding:12px 14px;border-radius:18px;background:var(--es,#FF9F1C);color:#14142B;text-decoration:none;overflow:hidden;transition:transform .12s ease-out}
+.tt-estilo::after{content:"";position:absolute;right:12px;top:12px;width:22px;height:20px;opacity:.35;background:linear-gradient(#14142B,#14142B) 0 100%/5px 55% no-repeat,linear-gradient(#14142B,#14142B) 8px 100%/5px 100% no-repeat,linear-gradient(#14142B,#14142B) 16px 100%/5px 70% no-repeat}
+.tt-estilo b{font:700 1.02rem/1.15 "Fredoka",system-ui,sans-serif;padding-right:26px}
+.tt-estilo small{font:700 .78rem "Space Grotesk",sans-serif;opacity:.78}
+.tt-estilo:hover{transform:translateY(-2px)}.tt-estilo:active{transform:scale(.97)}
+.tt-estilo:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+@media (min-width:900px){.tt-estilos-rola{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-template-rows:none;overflow:visible}}
+.tt-item[style*="--es"]{border-left:6px solid var(--es)}
+.tt-tela-estilo{display:flex;flex-direction:column;gap:16px;min-width:0}
+.tt-tela-estilo section{display:flex;flex-direction:column;gap:8px}
+.tt-estilo-cab{background:var(--es,#FF9F1C);color:#14142B;border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:6px}
+.tt-estilo-cab h2{font-size:clamp(1.6rem,6vw,2.2rem);margin:0;color:#14142B}
+.tt-estilo-cab p{margin:0;max-width:60ch;font-weight:500}
+.tt-estilo-sobre{font:700 .75rem "Space Grotesk",sans-serif!important;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.tt-estilo-pill{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;background:var(--es,#FF9F1C);color:#14142B;font:700 .78rem "Space Grotesk",sans-serif;text-decoration:none;vertical-align:middle}
+.tt-nota{font-size:.85rem}
+@media (prefers-reduced-motion:reduce){.tt-estilo{transition:none}}
+
+/* v34: biblioteca, importador e sugestões */
+.tt-imp{display:flex;flex-direction:column;gap:12px}
+.tt-imp h2,.tt-imp h3{margin:0}
+.tt-drop{border:2px dashed var(--borda-campo);border-radius:18px;padding:22px 14px;text-align:center;background:var(--campo);cursor:pointer}
+.tt-drop p{margin:2px 0}
+.tt-drop:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tt-drop.tt-sobre{border-color:var(--link);background:var(--info-bg)}
+.tt-imp-bot{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;justify-content:center}
+.tt-i-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.tt-i-it{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;background:var(--card);border:2px solid var(--linha);border-radius:16px;padding:10px 12px;align-items:start}
+.tt-i-it input[type=text],.tt-i-it input:not([type]),.tt-i-it select{width:100%;min-width:0}
+.tt-i-ck{display:inline-flex;align-items:center;gap:8px}
+.tt-i-st{font-size:.8rem;font-weight:700;color:var(--suave)}
+.tt-i-estilo{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tt-i-rep{display:flex;flex-direction:column;gap:8px}
+.tt-i-res{margin:0}
+.tt-sug-c{display:flex;flex-direction:column;gap:8px}
+.tt-sug-c h3{margin:0}
+.tt-diff{margin:0;padding:10px 12px;background:var(--campo);border:2px solid var(--linha);border-radius:12px;overflow:auto;max-height:340px;font:.85rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.tt-diff span{display:block}
+.tt-d-a{background:var(--ok-bg)}
+.tt-d-r{background:var(--erro-bg);text-decoration:line-through}
+.tt-d-p{color:var(--suave)}
+.btn.small{min-height:40px;padding:6px 14px;font-size:.9rem}
+
+/* destaques: tom e modo palco */
+.tt-ferr .tt-tomg{border-color:#FF9F1C;background:#FFF1D6;color:#14142B;box-shadow:0 0 0 2px rgba(255,159,28,.25)}
+.tt-ferr .tt-tomg output{font-size:1.05rem;font-weight:800;min-width:4.4em}
+.tt-ferr .tt-tomg button:active{background:#FFE2A8}
+.tt-ferr .tt-palcob{background:#2B2B33;color:#fff;border-color:#2B2B33;box-shadow:0 0 0 2px rgba(255,90,95,.35)}
+.tt-ferr .tt-palcob .ic{fill:none;stroke:#FF5A5F}
+.tt-ferr .tt-palcob:active{background:#14142B}
+/* tablatura */
+.tt-tabs{margin:4px 0 8px;padding:10px 12px;border:2px solid var(--linha);border-radius:14px;background:var(--card)}
+.tt-tabs h3{margin:0 0 6px;font-size:1rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.tt-semtab{margin:4px 0 8px;padding:12px;border:2px dashed #FF9F1C;border-radius:14px;background:var(--aviso-bg);color:var(--aviso-txt)}
+.tt-semtab p{margin:0 0 8px}
+.tt-tabed{display:flex;flex-direction:column;gap:12px}
+.tt-tabtx{width:100%;font:500 .95rem/1.25 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto;border:2px solid var(--linha);border-radius:12px;padding:10px;background:var(--card);color:var(--texto)}
+.tt-det{border:2px solid var(--linha);border-radius:14px;padding:8px 12px;background:var(--card)}
+.tt-det summary{cursor:pointer;font-weight:700;min-height:36px;display:flex;align-items:center}
+.tt-grade{display:grid;grid-template-columns:auto repeat(var(--col),minmax(30px,1fr));gap:3px;overflow-x:auto;padding-bottom:6px;align-items:center}
+.tt-grade input{width:100%;min-width:30px;height:34px;text-align:center;border:1px solid var(--linha);border-radius:6px;background:var(--fundo);color:var(--texto);font:700 .9rem ui-monospace,Menlo,monospace;padding:0}
+.tt-gn{font-weight:700;padding-right:6px;color:var(--suave)}
+html.tt-palco .tt-cx .tt-d-dedo{fill:#FFD23F}
+html.tt-palco .tt-cx .tt-d-casa,html.tt-palco .tt-cx .tt-d-corda{stroke:#B9B9C8}
+html.tt-palco .tt-cx .tt-d-casa.pestana{stroke:#fff}
+
+.tt-artista-l{color:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--laranja,#FF9F1C)}
+.tt-artista-l:hover{text-decoration-color:currentColor}
+.tt-aes{margin:18px 0 8px}
+.tt-ae{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:6px 12px;align-items:center;padding:8px 0;border-top:1px solid rgba(127,127,127,.2)}
+.tt-ae-n{font:700 .95rem "Fredoka",system-ui,sans-serif;color:inherit;text-decoration:none;padding-left:10px;border-left:6px solid var(--es,#FF9F1C)}
+.tt-ae-l{display:flex;flex-wrap:wrap;gap:6px}
+.tt-chip.tt-art{text-decoration:none}
+@media (max-width:560px){.tt-ae{grid-template-columns:1fr}}
+
+/* palco: fechar sempre à vista no canto de cima */
+.tt-psai{display:none}
+html.tt-palco .tt-psai{display:inline-flex;align-items:center;gap:6px;position:fixed;z-index:9;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));min-height:44px;padding:0 14px 0 10px;border:2px solid #FF5A5F;border-radius:999px;background:rgba(20,20,43,.92);color:#fff;font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html.tt-palco .tt-psai .ic{width:20px;height:20px;stroke:#FF5A5F}
+html.tt-palco .tt-psai:active{background:#2B2B33}
+html.tt-palco .tt-psai:focus-visible{outline:3px solid #FFD23F;outline-offset:2px}
+html.tt-palco .tt-cab{padding-right:120px}
+@media (min-width:1001px){html.tt-palco .tt-cx{top:calc(max(10px,env(safe-area-inset-top)) + 54px);max-height:calc(100vh - 170px)}}
+@media (max-width:1000px){html.tt-palco .tt-cx{margin-right:112px}}
+@media (max-width:520px){html.tt-palco .tt-psai span{display:none}html.tt-palco .tt-psai{padding:0;width:44px;justify-content:center}html.tt-palco .tt-cab{padding-right:56px}html.tt-palco .tt-cx{margin-right:54px}}
+/* versões da mesma música */
+.tt-vers{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0 0}
+.tt-vers>span{font-weight:700;color:var(--suave);margin-right:2px}
+.tt-vers{align-self:flex-start;max-width:100%}
+.tt-vers select{width:auto;min-height:42px;padding:0 34px 0 14px;border:2px solid #FF9F1C;border-radius:999px;background:var(--card);color:var(--texto);font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer;max-width:100%}
+.tt-vers select:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tt-vers small{color:var(--suave)}
+html.tt-palco .tt-vers{display:none}
+
+/* ícones dos instrumentos em cada música: aceso = tem cifra ou tablatura */
+.tt-item-i{grid-column:1/-1;display:flex;gap:10px;align-items:center;margin-top:4px}
+.tt-ii{display:inline-flex;color:var(--texto);opacity:.22}
+.tt-ii.on{opacity:1;color:var(--link)}
+.tt-ii .ic{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt-legi{margin:18px 0 12px;padding:14px 16px;border:2px solid var(--linha);border-radius:18px;background:var(--card)}
+.tt-legi .tt-sub{margin:0 0 10px}
+.tt-legi-l{display:flex;flex-wrap:wrap;gap:8px}
+.tt-legb{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border:2px solid var(--linha);border-radius:14px;background:var(--fundo);color:var(--texto);font:700 1rem "Space Grotesk",sans-serif;cursor:pointer;transition:transform .08s,border-color .12s,background .12s}
+.tt-legb .ic{width:26px;height:26px;fill:none;stroke:var(--link);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt-legb b{font-size:.82rem;padding:2px 8px;border-radius:999px;background:rgba(127,127,127,.18)}
+.tt-legb:hover{border-color:var(--link)}.tt-legb:active{transform:scale(.97)}
+.tt-legb:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tt-legb[aria-pressed="true"]{background:#2B2B33;border-color:#2B2B33;color:#fff}
+.tt-legb[aria-pressed="true"] .ic{stroke:#FF9F1C}
+.tt-legb[aria-pressed="true"] b{background:#FF9F1C;color:#14142B}
+.tt-legi-n{margin:10px 0 0;color:var(--suave);font-size:.86rem}
+@media (max-width:520px){.tt-legi-l{display:grid;grid-template-columns:1fr 1fr}.tt-legb{padding:8px 10px;font-size:.92rem;gap:6px}.tt-legb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;text-align:left}}
+html.tt-palco .tt-legi{display:none}
+
+/* v44: o seu espaço (favoritas, listas e grupos em destaque) e grupos na tela dos repertórios */
+.tt-meu{display:flex;flex-direction:column;gap:12px;padding:14px 16px;border:2px solid var(--linha);border-radius:18px;background:var(--card)}
+.tt-meu-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.tt-meu-c{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border:0;border-radius:16px;color:#14142B;text-align:left;text-decoration:none;font:inherit;cursor:pointer;transition:transform .1s ease-out}
+.tt-meu-c.fav{background:#FFD23F}.tt-meu-c.rep{background:#4DA3FF}.tt-meu-c.grp{background:#FF9F1C}
+.tt-meu-c .ic{flex:none;width:30px;height:30px;fill:none;stroke:#14142B;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt-meu-c.fav .ic{fill:#14142B}
+.tt-meu-c span{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tt-meu-c b{font:700 1.15rem/1.15 "Fredoka",system-ui,sans-serif}
+.tt-meu-c small{font:700 .8rem/1.25 "Space Grotesk",sans-serif;opacity:.82}
+.tt-meu-c i{flex:none;font:700 1rem "Fredoka",system-ui,sans-serif;font-style:normal;min-width:36px;height:36px;padding:0 9px;border-radius:999px;background:#14142B;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.tt-meu-c:hover{transform:translateY(-2px)}.tt-meu-c:active{transform:scale(.97)}
+.tt-meu-c:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.tt-meu-c[aria-pressed="true"]{box-shadow:inset 0 0 0 4px #14142B}
+.tt-meu-conta{margin:0;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--aviso-bg);color:var(--aviso-txt);font-weight:700}
+.tt-meu-conta span{flex:1 1 240px}
+.tt-meu-ok{margin:0;display:flex;align-items:center;gap:8px;color:var(--suave);font-size:.9rem}
+.tt-meu-ok .ic{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+html.tt-palco .tt-meu{display:none}
+.tt-grupos{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid #FF9F1C;border-radius:18px;background:var(--card)}
+.tt-grupos .tt-sub{display:flex;align-items:center;gap:8px}
+.tt-grupos .tt-sub .ic,.tt-gchip .ic{flex:none;width:22px;height:22px;fill:none;stroke:#FF9F1C;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt-grupos p{margin:0}
+.tt-gchip{min-height:48px;padding:8px 16px;font-size:1rem}
+.tt .tt-gsel{flex:1 1 180px}
+.tt-gsel select{flex:1;min-width:0;border:0;background:none;color:var(--texto);font:700 .95rem "Space Grotesk",sans-serif;min-height:44px;cursor:pointer}
+.tt-gsel select option{color:#14142B;background:#fff}
+
+/* v44: instrumento das cifras na hora de subir */
+.tt-i-inst{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:2px solid var(--link);border-radius:18px;background:var(--card)}
+.tt-i-inst p{margin:0}
+.tt-i-acoes{display:flex;gap:8px 14px;flex-wrap:wrap;align-items:center}
+.tt-i-inst .tt-legi-l{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.tt-i-inst .tt-legb{min-width:0}.tt-i-inst .tt-legb .ic{flex:none}
+.tt-i-inst .tt-legb span{white-space:normal;overflow:visible;text-align:left;line-height:1.15}
+/* v44: linhas da revisão do envio arrumadas (música, artista, estilo, instrumento, tom) */
+.tt .tt-i-ck{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}
+.tt-i-ck input{width:22px;height:22px;flex:none;accent-color:var(--btn)}
+.tt-i-it input:not([type=checkbox]),.tt-i-it select,.tt-i-estilo select,.tt-i-rep input:not([type=checkbox]){font:500 .95rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo,var(--linha));border-radius:12px;padding:8px 10px;min-height:42px;box-sizing:border-box;min-width:0}
+.tt-i-it{grid-template-columns:auto minmax(0,2fr) minmax(0,2fr) minmax(0,1.4fr) minmax(0,1.4fr) 74px;align-items:center}
+.tt-i-it small{grid-column:1/-1;overflow-wrap:anywhere}
+.tt-i-estilo select{width:auto}
+@media (max-width:760px){
+  .tt-i-it{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 70px}
+  .tt-i-it .tt-i-ck,.tt-i-it [data-k="t"],.tt-i-it [data-k="a"]{grid-column:1/-1}
+}
+/* v44: baixo de 4 ou 5 cordas, dentro do instrumento Baixo */
+.tt-bc{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tt-bc .tt-chip{min-height:36px;padding:4px 14px;font-size:.86rem}
+/* v62: árvore de repertórios (pai com "ver +", filhos um nível abaixo como ramos) */
+.tt-arv-l{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
+.tt-arv-b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:2px solid var(--linha);border-radius:999px;background:var(--card);color:var(--link);font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer;white-space:nowrap}
+.tt-arv-b:hover,.tt-arv-b:focus-visible{border-color:var(--link)}
+.tt-arv-b b{min-width:1.6em;padding:1px 6px;border-radius:999px;background:var(--linha);color:var(--texto);font-size:.8rem;text-align:center}
+.tt-arv.aberto>.tt-arv-l .tt-arv-b{background:var(--link);border-color:var(--link);color:#fff}
+.tt-arv.aberto>.tt-arv-l .tt-arv-b b{background:rgba(255,255,255,.25);color:#fff}
+.tt-lista.tt-arv-f{position:relative;margin:8px 0 0 18px;padding-left:20px}
+.tt-arv-f[hidden]{display:none}
+.tt-arv-f::before{content:"";position:absolute;left:0;top:-8px;bottom:26px;border-left:2px solid var(--linha)}
+.tt-arv-f>li{position:relative}
+.tt-arv-f>li::before{content:"";position:absolute;left:-20px;top:26px;width:16px;border-top:2px solid var(--linha)}
+.tt-arv-f .tt-item{padding:10px 14px}
+.tt-arv-f .tt-item-t{font-size:.98rem}
+.tt-arv-tit{background:transparent;border-style:dashed}
+.tt-arv-tit .tt-item-t{display:flex;align-items:center;gap:8px}
+.tt-arv-tit svg{width:20px;height:20px;flex:none}
+@media (max-width:520px){.tt-lista.tt-arv-f{margin-left:8px;padding-left:14px}.tt-arv-f>li::before{left:-14px;width:10px}.tt-arv-b{padding:0 10px}}
+/* v62: organizar (subir, descer, fixar no topo) e mover músicas */
+.tt-arv-l{grid-template-columns:minmax(0,1fr) auto auto}
+.tt-arv-folha>.tt-arv-l{grid-template-columns:minmax(0,1fr) auto}
+.tt-arv-folha:not(.tt-org-on)>.tt-arv-l{grid-template-columns:minmax(0,1fr)}
+.tt-item-t .tt-pino,.tt-pino{display:inline-flex;color:var(--link);margin-right:6px;vertical-align:-3px}
+.tt-pino svg,.tt-gchip svg{width:16px;height:16px}
+.tt-org{display:inline-flex;gap:4px}
+.tt-org-b{display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid var(--linha);border-radius:12px;background:var(--card);color:var(--texto);cursor:pointer;padding:0}
+.tt-org-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tt-org-b:disabled{opacity:.35;cursor:default}
+.tt-org-fx[aria-pressed="true"]{background:var(--link);border-color:var(--link);color:#fff}
+.tt-org-liga{margin:0 0 8px}
+#tt-mover{margin:10px 0;padding:12px 14px;border:2px solid var(--link);border-radius:16px;background:var(--card)}
+#tt-mover[hidden]{display:none}
+#tt-mover p{margin:0 0 8px}
+.tt-mv-bts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px!important}
+@media (max-width:520px){.tt-arv-l,.tt-arv-folha>.tt-arv-l{grid-template-columns:minmax(0,1fr) auto}.tt-arv-l>.tt-org{grid-column:1/-1;grid-row:2;justify-content:flex-end}}
+
+/* v63: nome em destaque (dois toques para mudar), Tocar e QR na mesma linha, cascata até as músicas, desfazer */
+.tt-nome{display:inline-flex;align-items:center;margin:0;padding:6px 14px;border:2px solid var(--linha);border-radius:14px;background:var(--card);color:var(--link);font:700 1.25rem/1.2 Fredoka,"Space Grotesk",sans-serif;cursor:text;max-width:100%;overflow-wrap:anywhere}
+.tt-nome:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.tt-nome-in{font:inherit;color:var(--texto);border:0;outline:0;background:transparent;min-width:12ch;width:100%;padding:0}
+.tt-rcab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:4px 0 14px}
+.tt-rcab .btn{margin:0}
+.tt-rcab-pai{flex-basis:100%;display:inline-flex;align-items:center;gap:6px;color:var(--suave);font-weight:700;text-decoration:none;font-size:.92rem}
+.tt-rcab-pai svg{width:16px;height:16px}
+.tt-subs{margin:0 0 14px}
+.tt-arv-musicas{gap:6px}
+.tt-arv-mus a{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--linha);border-radius:12px;background:var(--card);color:var(--texto);text-decoration:none;min-height:44px}
+.tt-arv-mus a:hover{border-color:var(--link)}
+.tt-arv-mt{display:flex;flex-direction:column;min-width:0}
+.tt-arv-mt b{font-size:.95rem;overflow-wrap:anywhere}
+.tt-arv-mt small{color:var(--suave);font-size:.82rem}
+.tt-arv-musicas>li::before{top:22px}
+.tt-desfaz{margin-left:8px;min-height:36px;padding:4px 12px;border:2px solid rgba(255,255,255,.55);border-radius:10px;background:transparent;color:#fff;font:inherit;cursor:pointer}
+.tt-desfaz:hover,.tt-desfaz:focus-visible{background:rgba(255,255,255,.15)}
+
+/* v64: destaque da rolagem no trecho inteiro */
+.tt-folha .tt-bl{border-radius:.45em;transition:background-color .25s,box-shadow .25s}
+/* v64: acordes do trecho em destaque e ordem dos acordes */
+.tt-cx-a.tt-cx-on{border-color:#FF9F1C;background:color-mix(in srgb,#FF9F1C 20%,var(--fundo));box-shadow:0 0 0 2px color-mix(in srgb,#FF9F1C 35%,transparent)}
+.tt-cx-o{display:flex;gap:4px;margin:0 0 8px}
+.tt-cx-o button{flex:1;min-height:32px;border:2px solid var(--linha);border-radius:999px;background:var(--fundo);color:var(--suave);font:700 .78rem "Space Grotesk",sans-serif;cursor:pointer;padding:2px 8px}
+.tt-cx-o button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+@media (max-width:1000px){.tt-cx-o{flex:none;flex-direction:column;margin:0}.tt-cx-o button{min-height:30px;padding:2px 6px}}
+html.tt-palco .tt-cx-a.tt-cx-on{border-color:#FF9F1C;background:#3A2A12}
+
+/* v65: criar grupo ao lado do nome, busca com filtros e músicas sugeridas */
+.tt-rcab .tt-rgrupo{background:#FF9F1C;border-color:#FF9F1C;color:#14142B}
+.tt-rcab .tt-rgrupo:hover,.tt-rcab .tt-rgrupo:focus-visible{background:#ffb04a;border-color:#ffb04a;color:#14142B}
+.tt-rgform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 14px;padding:10px;border:2px solid #FF9F1C;border-radius:14px;background:var(--card)}
+.tt-rgform[hidden]{display:none}
+.tt-rgform .tt-busca{flex:1 1 220px}
+.tt-rgform .btn{margin:0}
+.tt-rgform p{flex-basis:100%;margin:0}
+.tt-rbusca{margin:14px 0}
+section.tt-rbusca{padding:12px 14px;border:2px solid var(--linha);border-radius:14px;background:var(--card)}
+section.tt-rbusca h3{margin-top:0}
+.tt-rbusca .tt-barra{margin:6px 0}
+.tt-rb-fs{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0}
+.tt-rb-f{display:flex;flex-direction:column;gap:2px;font-size:.82rem;color:var(--suave);font-weight:700;min-width:0}
+.tt-rb-f select{font:500 .95rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo);border-radius:10px;padding:6px 8px;min-height:44px;width:100%;box-sizing:border-box}
+.tt-poe-t{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}
+.tt-poe-t small{color:var(--suave);font-size:.82rem}
+.tt-rb-mais{min-height:44px;border:0;background:none;color:var(--link);font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer;padding:4px 6px}
+.tt-sug{margin:14px 0;padding:12px 14px;border:2px solid var(--link);border-radius:14px;background:var(--card)}
+.tt-sug-cab{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tt-sug-cab h3{display:flex;align-items:center;gap:8px;margin:0}
+.tt-sug-cab h3 .ic{color:#FF9F1C;flex:none}
+.tt-sug-cab .btn{margin:0}
+#tt-sug-sub{margin:4px 0 8px}
+.tt-sug-car{height:44px;border-radius:10px;margin:4px 0;background:linear-gradient(90deg,var(--linha),transparent,var(--linha));background-size:200% 100%;animation:tt-sug-c 1.2s linear infinite}
+@keyframes tt-sug-c{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.tt-sug-car{animation:none}}
+
+/* v67: quem pode ver (só eu / público), PDF no repertório e página pública */
+.tt-vis{margin:4px 0 14px;padding:10px 12px;border:2px solid var(--linha);border-radius:14px;background:var(--card)}
+.tt-vis-l{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.tt-vis-t{font-weight:700}
+.tt-vis p{margin:6px 0 0}
+.tt-seg{display:inline-flex;border:2px solid var(--borda-campo);border-radius:999px;overflow:hidden}
+.tt-seg button{min-height:40px;padding:6px 14px;border:0;background:transparent;color:var(--texto);font:700 .9rem "Space Grotesk",sans-serif;cursor:pointer}
+.tt-seg button[aria-pressed="true"]{background:#FF9F1C;color:#14142B}
+.tt-seg button:focus-visible{outline:3px solid var(--link);outline-offset:-3px}
+.tt-vis-link{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tt-vis-link input{flex:1 1 200px;min-width:0;min-height:44px;box-sizing:border-box;font:500 .9rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo);border-radius:10px;padding:6px 10px}
+.tt-vis-link .btn{margin:0}
+.tt-rpdf{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}
+.tt-rpdf .btn{margin:0;cursor:pointer}
+.tt-pdf-acoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.tt-pdf-acoes .btn{margin:0}
+.tt-pdf-f{display:block;width:100%;height:78vh;min-height:420px;border:2px solid var(--linha);border-radius:12px;background:#fff}
+.tt-pdf-cel{display:none}
+.tt-pdfl input[type="text"]{min-height:44px;max-width:100%;box-sizing:border-box;font:500 .95rem "Space Grotesk",sans-serif;background:var(--campo);color:var(--texto);border:2px solid var(--borda-campo);border-radius:10px;padding:6px 10px}
+@media (max-width:700px){.tt-pdf-f{display:none}.tt-pdf-cel{display:block}}
+.tt-pub .tt-volta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tt-pub-c summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.tt-pub-txt{white-space:pre-wrap;overflow-wrap:anywhere;font:500 .92rem/1.5 ui-monospace,Menlo,Consolas,monospace;margin:6px 0 10px}
+.tt-pdfl{display:flex;flex-direction:column;gap:12px;min-width:0}
+.tt-pdf-nm{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tt-pdf-nm label{display:flex;align-items:center;gap:6px;flex:1 1 220px;min-width:0}
+.tt-pdf-nm label span{font-weight:700}
+.tt-pdf-nm input{flex:1;min-width:0}
+/* v68: repertórios em cima, grupos dentro */
+.tt-kadd{margin:8px 0 14px}
+.tt-kadd .tt-barra{margin:6px 0}
+.tt-kadd p{margin:4px 0 0}
+.tt-racoes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* v69: transformar grupo em repertório */
+.tt-vira{margin:4px 0 14px;padding:10px 12px;border:2px solid #FF9F1C;border-radius:14px;background:var(--card)}
+.tt-vira[hidden]{display:none}
+.tt-vira .tt-sub{margin-top:0}
+.tt-vira p{margin:8px 0 0}
+.tt-vira .tt-seg{margin-top:8px}
+.tt-vira-b .btn{margin:0 6px 0 0}
+
+/* v70: modo palco legível (cartões de acorde escuros, sem amarelo sobre branco) */
+html.tt-palco .tt-cx-a{background:#1E1E38;border-color:#3A3A5C;color:#FFD23F}
+html.tt-palco .tt-cx-a:not(.tt-cx-on):active,html.tt-palco .tt-cx-a:not(.tt-cx-on):hover{background:#2A2A4A}
+html.tt-palco .tt-cx-t{color:#B9B9C8}
+html.tt-palco .tt-cx .tt-d-nome{fill:#B9B9C8}
+html.tt-palco .tt-cx-o button{background:#1E1E38;border-color:#3A3A5C;color:#D6D6E2}
+html.tt-palco .tt-cx-o button[aria-pressed="true"]{background:#FFD23F;border-color:#FFD23F;color:#14142B}
+
+/* v71: ocultar grupos, subgrupos e músicas só neste repertório */
+.tt-oc-bar{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}
+.tt-oc-bar .tt-org-liga,.tt-oc-bar .tt-oc-liga{margin:0}
+.tt-oc-liga svg,.tt-oc-info svg,.tt-oc-b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.tt-oc-info{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}
+.tt-oc-ver{min-height:44px;padding:0 14px;border:2px solid var(--linha);border-radius:999px;background:var(--card);color:var(--link);font:700 .95rem "Space Grotesk",sans-serif;cursor:pointer}
+.tt-oc-ver:hover,.tt-oc-ver:focus-visible{border-color:var(--link)}
+.tt-oc-on>.tt-arv-l{display:flex;align-items:center;gap:8px}
+.tt-oc-on>.tt-arv-l>.tt-item{flex:1 1 auto;min-width:0}
+.tt-arv-mus.tt-oc-on{display:flex;align-items:center;gap:8px}
+.tt-arv-mus.tt-oc-on>a{flex:1 1 auto;min-width:0}
+.tt-oc-b{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border:2px solid var(--linha);border-radius:12px;background:var(--card);color:var(--texto);cursor:pointer;padding:0}
+.tt-oc-b:hover,.tt-oc-b:focus-visible{border-color:var(--link)}
+.tt-oc-b[aria-pressed="true"]{background:var(--texto);border-color:var(--texto);color:var(--card)}
+.tt-oculto>.tt-arv-l>.tt-item,.tt-arv-mus.tt-oculto>a{opacity:.5;border-style:dashed}
+
+/* v73: trocar músicas de grupo/subgrupo pela árvore (Organizar) */
+.tt-arv-mus.tt-oc-on>.tt-mvm{flex:none}
+.tt-lista>li.tt-mvm-box{list-style:none;margin:6px 0 10px;padding:12px;border:2px solid var(--link);border-radius:14px;background:var(--card)}
+.tt-arv-f>li.tt-mvm-box::before{display:none}
+.tt-mvm-box p{margin:0 0 8px}
+.tt-mvm-box .tt-gsel{display:block;margin:0 0 8px}
+.tt-mvm-box select{width:100%;max-width:100%}
+
+/* v75: pega ⠿ para arrastar grupos e músicas (rato, dedo e caneta); touch-action:none só na pega, a página continua a rolar com o dedo */
+.tt-pega{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;margin:0 -4px 0 -6px;border-radius:12px;color:var(--suave);font-size:1.3rem;line-height:1;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tt-pega:hover{color:var(--link);background:var(--neutro-bg)}
+.tt-com-pega>.tt-arv-l{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tt-com-pega>.tt-arv-l>.tt-item{flex:1 1 0;min-width:0}
+.tt-arv-mus{display:flex;align-items:center;gap:8px}
+.tt-arv-mus>a{flex:1 1 auto;min-width:0}
+.tt-rep li:not(.tt-vazio){padding-left:6px}
+.tt-arrasta{position:relative;z-index:5;border-radius:14px;background:var(--card);box-shadow:0 12px 30px rgba(20,20,43,.28)}
+.tt-arrasta .tt-item,.tt-arrasta a{background:var(--card)}
+.tt-arrastando,.tt-arrastando *{cursor:grabbing!important;-webkit-user-select:none;user-select:none}
+.tt-arr-linha{position:fixed;z-index:60;height:4px;border-radius:4px;background:var(--link);pointer-events:none}
+.tt-arr-alvo>.tt-item{border-color:var(--link);box-shadow:inset 0 0 0 2px var(--link)}
+@media (max-width:520px){.tt-com-pega>.tt-arv-l>.tt-org{flex-basis:100%;justify-content:flex-end}}
