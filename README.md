@@ -21,8 +21,8 @@ Abra o `index.html` no navegador. A barra de espaço começa e para.
 | `index.html` | página de exemplo |
 | `app.css`, `tocatudo.css` | estilos do site |
 
-## Direitos
+## Licença
 
-© TOCATU, um projeto da Torremundi Digital & IA. Todos os direitos reservados.
+O código deste repositório está sob a licença MIT, ver [LICENSE](LICENSE). © TOCATU, um projeto da Torremundi Digital & IA.
 
 As fontes Fredoka e Space Grotesk seguem a SIL Open Font License 1.1.
